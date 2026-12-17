@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СТРАЙБОЛ ХАБ Алматы — Всё для игры. Одно место. Одно сообщество.</title>
+<script>try{var _t=JSON.parse(localStorage.getItem('sh3_theme'));if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="hbar">
+    <a href="#/" class="logo" aria-label="Страйбол Хаб">
+      <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+        <path d="M30 4 52 17v26L30 56 8 43V17Z"/>
+        <circle cx="30" cy="30" r="9" stroke="var(--acc)"/>
+        <path d="M30 14v8M30 38v8M14 30h8M38 30h8" stroke="var(--acc)"/>
+      </svg>
+      <span class="lw">СТРАЙБОЛ</span><b>ХАБ</b>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#/shop" data-r="shop">Магазин</a>
+      <a href="#/games" data-r="games">Игры</a>
+      <a href="#/teams" data-r="teams">Команды</a>
+      <a href="#/fields" data-r="fields">Полигоны</a>
+      <a href="#/market" data-r="market">Барахолка</a>
+      <a href="#/media" data-r="media">Медиа</a>
+      <a href="#/forum" data-r="forum">Форум</a>
+    </nav>
+    <div class="hactions">
+      <button class="icon-btn" data-act="theme" id="themeBtn" aria-label="Сменить тему"><i class="fa-solid fa-sun"></i></button>
+      <button class="icon-btn hide-xs" data-act="fav-open" aria-label="Избранное"><i class="fa-regular fa-heart"></i><span class="badge" id="favBadge" style="display:none">0</span></button>
+      <button class="icon-btn" data-act="cart-open" aria-label="Корзина"><i class="fa-solid fa-bag-shopping"></i><span class="badge" id="cartBadge" style="display:none">0</span></button>
+      <button class="btn-login" id="loginBtn" data-act="login" aria-label="Аккаунт"><i class="fa-solid fa-user"></i><span>Войти</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer class="foot">
+  <div class="fin">
+    <div>
+      <div class="logo" style="color:var(--text);margin-bottom:10px"><span>СТРАЙБОЛ</span><b>ХАБ</b></div>
+      <p>Всё для страйкбола в Алматы. Одно место. Одно сообщество.</p>
+      <div class="soc">
+        <a href="#" class="icon-btn sm" data-act="soc" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="#" class="icon-btn sm" data-act="soc" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="icon-btn sm" data-act="soc" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <h5>Навигация</h5>
+      <div class="links">
+        <a href="#/shop">Магазин</a><a href="#/games">Игры</a><a href="#/teams">Команды</a><a href="#/fields">Полигоны</a>
+        <a href="#/rating">Рейтинг</a><a href="#/rules">Правила</a><a href="#/media">Медиа</a><a href="#/forum">Форум</a>
+      </div>
+    </div>
+    <div>
+      <h5>Новости хаба</h5>
+      <p style="margin-bottom:10px">Анонсы игр и скидки — раз в неделю, без спама.</p>
+      <form class="sub-form" id="subForm" novalidate>
+        <input class="inp" type="email" placeholder="Ваш email" aria-label="Email для рассылки">
+        <button class="btn btn-sm" type="submit" aria-label="Подписаться"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+  <p class="copy">© 2026 СТРАЙБОЛ ХАБ · Играй честно. Носи защиту.</p>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="Мобильная навигация">
+  <a href="#/" data-r="home"><i class="fa-solid fa-house"></i><span>Главная</span></a>
+  <a href="#/shop" data-r="shop"><i class="fa-solid fa-store"></i><span>Магазин</span></a>
+  <a href="#/games" data-r="games"><i class="fa-solid fa-crosshairs"></i><span>Игры</span></a>
+  <a href="#/forum" data-r="forum"><i class="fa-solid fa-comments"></i><span>Форум</span></a>
+  <button data-act="menu"><i class="fa-solid fa-grip"></i><span>Меню</span></button>
+</nav>
+
+<button class="icon-btn" id="toTop" data-act="top" aria-label="Наверх"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <header>
+    <h3>Корзина</h3>
+    <button class="x" style="position:static" data-act="cart-close" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+  </header>
+  <div class="items" id="cartItems"></div>
+  <div class="total" id="cartTotal"></div>
+</aside>
+<div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
